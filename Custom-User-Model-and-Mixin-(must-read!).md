@@ -1,10 +1,8 @@
-# Some restrictions in the model User
+# You should read that before using DSA
 
 ## Custom User Model
 
-You must have a custom model User created somewhere
-
-And then use the provided mixin.
+You must have a custom model User created somewhere and then mix it with the provided mixin.
 
 
 ## SillyAuthUserMixin restrictions

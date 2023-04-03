@@ -32,7 +32,7 @@ adds 2 methods:
 
 - get_jwt_token() -> jwt token: used by django_silly_auth
 - verify_jwt_token() -> a user object or None: used by django_silly_auth
-- \_\_str__(): it is a "better than nothing" __str__, you'll probably overload this one in you own model.
+- \_\_str__(): it is a "better than nothing" \_\_str__, you'll probably overload this one in you own model.
 
 and overloads 2 for the model validation:
 - clean

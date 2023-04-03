@@ -17,9 +17,17 @@ The choice of DSA is to let the user log in with either his username or email in
 
 ### attributes and methods from the mixin:
 
-- is_confirmed
-- new_email
-- get_jwt_token()
-- verify_jwt_token()
+**Just to let you know, you don't actually need to use this except maybe 'is_confirmed' :**
+
+The mixin adds 2 attributes:
+
+- is_confirmed : this is the one you need to check whether an account is confirmed or not. Once set to True, it is not expected to be ever set back to False. All new users are is_confirmed = False. When a superuser created with `./manage.py createsuperuser`, is_confirmed = True.
+Note that it is different from 'is_active' which is related to some other django behaviors.
+- new_email : used by django_silly_auth for email change requests.
+
+and 2 methods:
+
+- get_jwt_token() -> jwt token: used by django_silly_auth
+- verify_jwt_token() -> a user object or None: used by django_silly_auth
 
 You should avoid to use these names in you custom user model, or read DSA's mixin code before.

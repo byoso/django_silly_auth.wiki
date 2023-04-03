@@ -18,7 +18,7 @@ class User(SillyAuthUserMixin):
 
 ```
 
-**Just to let you know, you don't actually need to use this except 'confirmed' :**
+**Just to let you know, you don't actually need to use this except maybe 'is_confirmed' :**
 
 The mixin adds 2 attributes:
 

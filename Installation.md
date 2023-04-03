@@ -1,4 +1,3 @@
-# installation
 
 ## 01 Install the package
 

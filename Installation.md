@@ -27,22 +27,31 @@ class User(SillyAuthUserMixin, AbstractUser):
 INSTALLED_APPS = [
     # ...
     # 3rd party
+    # these 2 only if you use DRF:
     'rest_framework',
     'rest_framework.authtoken',
-    'django_silly_auth',  # <- here
+
+    # Add this
+    'django_silly_auth',
 ]
 
-# If used with Django Rest Framework
+
+AUTH_USER_MODEL = '<wherever is your model>.User'  # <- necessary
+
+################   OPTIONNAL  ##################################################
+
+
+# If used with Django Rest Framework you need this:
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'rest_framework.authentication.TokenAuthentication',
     ],
 }
 
-AUTH_USER_MODEL = '<wherever is your model>.User'  # <- necessary
 
+# Optionnal, only write the ones you need to change
+# here the given values are the default ones.
 
-# Optionnal, here the given values are the default ones.
 SILLY_AUTH = {
     # General settings
     "SITE_NAME": None,  # str used in templates if provided

@@ -1,4 +1,4 @@
-# Configure emails
+
 
 The emails config is not directly related with django-silly-auth, but DSA uses emails for confirmations, so you'd probably want to configure it properly, in a very simple way:
 

@@ -47,11 +47,11 @@ REST_FRAMEWORK = {
 }
 
 
-################   the following is optionnal  ##################################################
+################   the following is optional  ##################################################
 
 
 
-# Optionnal, only write the ones you need to change
+# Optional, only write the ones you need to change
 # here the given values are the default ones.
 
 SILLY_AUTH = {

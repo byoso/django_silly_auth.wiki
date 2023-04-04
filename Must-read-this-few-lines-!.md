@@ -1,9 +1,22 @@
 
-
 ## Custom User Model
 
 You must have a custom model User created somewhere and then mix it with the provided mixin.
 (explained in [installation](https://github.com/byoso/django_silly_auth/wiki/Installation))
+
+## Credentials behavior
+### For user creation
+
+Creating a user with DSA requires both:
+- a username (unique)
+- a valid email (unique)
+- a password
+
+### For login
+2 credentials are needed:
+- a credential : that can be either a username OR an email, in the same 'credential' field
+- a password
+
 
 
 ## SillyAuthUserMixin restrictions

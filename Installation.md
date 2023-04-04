@@ -35,10 +35,8 @@ INSTALLED_APPS = [
     'django_silly_auth',
 ]
 
-
-AUTH_USER_MODEL = '<wherever is your model>.User'  # <- necessary
-
-################   OPTIONNAL  ##################################################
+# and add this
+AUTH_USER_MODEL = '<wherever is your model>.User'
 
 
 # If used with Django Rest Framework you need this:
@@ -47,6 +45,10 @@ REST_FRAMEWORK = {
         'rest_framework.authentication.TokenAuthentication',
     ],
 }
+
+
+################   the following is optionnal  ##################################################
+
 
 
 # Optionnal, only write the ones you need to change

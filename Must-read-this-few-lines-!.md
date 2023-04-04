@@ -3,6 +3,7 @@
 ## Custom User Model
 
 You must have a custom model User created somewhere and then mix it with the provided mixin.
+(explained in [installation](https://github.com/byoso/django_silly_auth/wiki/Installation))
 
 
 ## SillyAuthUserMixin restrictions

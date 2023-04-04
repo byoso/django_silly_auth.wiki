@@ -103,4 +103,6 @@ urlpatterns = [
 
 
 ```
-You're good to go now !
+You should now [configure the emails](https://github.com/byoso/django_silly_auth/wiki/Configure-the-emails-of-the-site)
+
+And you'll be good to go !

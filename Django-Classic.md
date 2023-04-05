@@ -1,4 +1,4 @@
-## The settings
+## The settings for Django classic
 
 
 **settings.py** (do not care about the 'dsa_template_path' function, you will use only strings if you overload the templates)

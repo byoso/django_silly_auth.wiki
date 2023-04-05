@@ -1,0 +1,40 @@
+## Minimal Django classic project
+
+Once DSA is installed, and your custom User created, set your project like this:
+
+**settings.py**
+```python
+INSTALLED_APPS = [
+    #...
+
+    # 3rd party
+    'django_silly_auth',
+
+    # local
+    "<app where your custom User is>",
+]
+
+
+AUTH_USER_MODEL = '<app where you custom user is>.User'
+
+## Site's email config
+EMAIL_IS_CONFIGURED = False
+
+if EMAIL_IS_CONFIGURED:
+    EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+else:
+    EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+SILLY_AUTH = {
+    "USE_DRF": False,
+    "BASE_TEMPLATE": "silly_auth/_test/_base.html",
+    "FULL_CLASSIC": True,
+    "GET_ALL_USERS": True,
+    "TEST_TEMPLATES": True,
+}
+
+```
+
++ makemigrations and migrate
+
+Now you can see the test page in your browser at: `http://127.0.0.1:8000/auth/_test/`

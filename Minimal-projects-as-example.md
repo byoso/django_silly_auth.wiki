@@ -44,9 +44,12 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework.authtoken',
     'django_silly_auth',
+
+    # local
+    "<app where your custom User is>",
 ]
 
-AUTH_USER_MODEL = '<wherever is your model>.User'
+AUTH_USER_MODEL = '<app where you custom user is>.User'
 
 
 REST_FRAMEWORK = {

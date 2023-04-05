@@ -1,6 +1,8 @@
-## Django classic
+## First
 
-Once DSA is installed, and your custom User created, set your project like this:
+Be sure DSA is installed, your custom User created with the DSA mixin, and the DSA urls included into your **urls.py**, set your projects like this.
+
+## Django classic
 
 **settings.py**
 ```python
@@ -64,3 +66,7 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 # No need to add SILLY_AUTH for a minimal project, it is set for DRF by default.
 ```
+
++ makemigrations and migrate
+
+[See the endpoints to test your application](https://github.com/byoso/django_silly_auth/wiki/API-endpoints)

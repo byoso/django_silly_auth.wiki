@@ -11,7 +11,7 @@ Note that you need to have a custom user model created somewhere. The mixin is b
 
 **users/models.py** (or wherever is your custom user model)
 ```python
-from dango_silly_auth.mixins import SillyAuthUserMixin
+from django_silly_auth.mixins import SillyAuthUserMixin
 from django.contrib.auth.models import AbstractUser
 
 class User(SillyAuthUserMixin, AbstractUser):

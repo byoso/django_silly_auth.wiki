@@ -83,4 +83,12 @@ urlpatterns = [
 ```
 You should now [configure the emails](https://github.com/byoso/django_silly_auth/wiki/Configure-the-emails-of-the-site)
 
+## 04 Migrations
+
+run
+```sh
+./manage.py makemigrations
+./manage.py migrate
+```
+
 And you'll be good to go !

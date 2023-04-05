@@ -1,4 +1,4 @@
-# Django Silly Auth (WIP Beta, don't use now)
+# Django Silly Auth (WIP Beta)
 
 
 The modular auth package that is good enough, for both Django and DRF.

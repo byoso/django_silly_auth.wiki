@@ -47,6 +47,14 @@ REST_FRAMEWORK = {
 }
 
 
+## Site's email backend config
+EMAIL_IS_CONFIGURED = False
+
+if EMAIL_IS_CONFIGURED:
+    EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+else:
+    EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
 ################   the following is optional  ##################################################
 
 

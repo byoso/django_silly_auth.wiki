@@ -38,3 +38,7 @@ SILLY_AUTH = {
 + makemigrations and migrate
 
 Now you can see the test page in your browser at: `http://127.0.0.1:8000/auth/_test/`
+
+## Django Rest Framework
+
+

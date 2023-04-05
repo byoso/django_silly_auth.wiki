@@ -60,6 +60,7 @@ SILLY_AUTH = {
 
 ```
 
+[Read about SILLY_AUTH settings here](https://github.com/byoso/django_silly_auth/wiki/SILLY_AUTH-settings-explained)
 
 
 **urls.py**

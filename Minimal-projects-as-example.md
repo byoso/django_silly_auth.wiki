@@ -17,13 +17,8 @@ INSTALLED_APPS = [
 
 AUTH_USER_MODEL = '<app where you custom user is>.User'
 
-## Site's email config
-EMAIL_IS_CONFIGURED = False
 
-if EMAIL_IS_CONFIGURED:
-    EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-else:
-    EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 SILLY_AUTH = {
     "USE_DRF": False,
@@ -41,4 +36,28 @@ Now you can see the test page in your browser at: `http://127.0.0.1:8000/auth/_t
 
 ## Django Rest Framework
 
+**settings.py**
+```python
+INSTALLED_APPS = [
+    # ...
+    # 3rd party
+    'rest_framework',
+    'rest_framework.authtoken',
+    'django_silly_auth',
+]
 
+AUTH_USER_MODEL = '<wherever is your model>.User'
+
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+    ],
+}
+
+
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+
+# No need to add SILLY_AUTH for a minimal project, it is set for DRF by default.
+```

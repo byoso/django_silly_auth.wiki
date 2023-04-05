@@ -1,4 +1,4 @@
-## Minimal Django classic project
+## Django classic
 
 Once DSA is installed, and your custom User created, set your project like this:
 

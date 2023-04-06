@@ -26,7 +26,6 @@ SILLY_AUTH = {
     "USE_DRF": False,
     "BASE_TEMPLATE": "silly_auth/_test/_base.html",
     "FULL_CLASSIC": True,
-    "GET_ALL_USERS": True,
     "TEST_TEMPLATES": True,
 }
 

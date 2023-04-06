@@ -1,6 +1,6 @@
 ## First
 
-Be sure DSA is installed, your custom User created with the DSA mixin, and the DSA urls included into your **urls.py**, set your projects like this.
+Be sure DSA is [installed](https://github.com/byoso/django_silly_auth/wiki/Installation) but use the **settings.py** configuration given here, your custom User created with the DSA mixin, and the DSA urls included into your **urls.py**, set your projects like this.
 
 ## Django classic
 

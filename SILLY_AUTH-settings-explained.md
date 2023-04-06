@@ -1,6 +1,6 @@
 # settings
 
-Let's go more in depth into the settings `SILLY_AUTH` in the **settings.py**. First, it is optionnal, if you want to use DSA with its 'out-of-the-box' settings, just don't include this in your **settings.py**
+Let's go more in depth into the settings `SILLY_AUTH` in the **settings.py**. First, it is optionnal, if you want to use DSA with its 'out-of-the-box' settings for DRF, just don't include this in your **settings.py**. If you use django classic only, see the [minimum settings here.](https://github.com/byoso/django_silly_auth/wiki/Minimal-projects-examples)
 
 ```python
 

@@ -36,7 +36,7 @@ SILLY_AUTH = {
 
 Now you can see the test page in your browser at: `http://127.0.0.1:8000/auth/_test/`
 
-Note that the `_test/_base.html` template may be a good start for your project, you can find its code on this github [here](https://github.com/byoso/django_silly_auth/blob/master/django_silly_auth/templates/silly_auth/_test/_base.html), you can copy/paste/modify this code into your own BASE_TEMPLATE file.
+Note that the `silly_auth/_test/_base.html` template may be a good start for your project, you can find its code on this github [here](https://github.com/byoso/django_silly_auth/blob/master/django_silly_auth/templates/silly_auth/_test/_base.html), you can copy/paste/modify this code into your own BASE_TEMPLATE file.
 
 ## Django Rest Framework
 

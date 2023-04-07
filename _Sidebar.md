@@ -1,16 +1,14 @@
-# [Home](https://github.com/byoso/django_silly_auth/wiki)
+## [Home](https://github.com/byoso/django_silly_auth/wiki)
 
-# [Must read this few lines !](https://github.com/byoso/django_silly_auth/wiki/Must-read-this-few-lines-!)
+## [Must read this few lines !](https://github.com/byoso/django_silly_auth/wiki/Must-read-this-few-lines-!)
 
-# [Installation](https://github.com/byoso/django_silly_auth/wiki/Installation)
+## [Installation](https://github.com/byoso/django_silly_auth/wiki/Installation)
 
-# [SILLY_AUTH settings explained](https://github.com/byoso/django_silly_auth/wiki/SILLY_AUTH-settings-explained)
+## [SILLY_AUTH settings explained](https://github.com/byoso/django_silly_auth/wiki/SILLY_AUTH-settings-explained)
 
-# [Configure the emails of the site](https://github.com/byoso/django_silly_auth/wiki/Configure-the-emails-of-the-site)
+## [Configure the emails of the site](https://github.com/byoso/django_silly_auth/wiki/Configure-the-emails-of-the-site)
 
-# DRF
-# [API Endpoints](https://github.com/byoso/django_silly_auth/wiki/API-endpoints)
-# Django Classic
-# [Django Classic](https://github.com/byoso/django_silly_auth/wiki/Django-Classic)
+## [API Endpoints](https://github.com/byoso/django_silly_auth/wiki/API-endpoints)
+## [Django Classic](https://github.com/byoso/django_silly_auth/wiki/Django-Classic)
 
-# [Minimal projects examples](https://github.com/byoso/django_silly_auth/wiki/Minimal-projects-examples)
+## [Minimal projects examples](https://github.com/byoso/django_silly_auth/wiki/Minimal-projects-examples)

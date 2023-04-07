@@ -24,8 +24,8 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 SILLY_AUTH = {
     "USE_DRF": False,
-    "BASE_TEMPLATE": "silly_auth/_test/_base.html",
     "FULL_CLASSIC": True,
+    "BASE_TEMPLATE": "silly_auth/_test/_base.html",
     "TEST_TEMPLATES": True,
 }
 

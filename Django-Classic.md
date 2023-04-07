@@ -47,6 +47,12 @@ urlpatterns = [
 
 ## Overload a template
 It is quite easy, just add the wanted parameter in you settings.SILLY_AUTH dictionary, and set your template path in the usual django way.
-
+e.g:
+```python
+SILLY_AUTH = {
+    # ...
+    CLASSIC_INDEX = "my_project/index.html",
+    CLASSIC_ACCOUNT = "my_project/account.html"
+```
 
 

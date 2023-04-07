@@ -1,3 +1,5 @@
+## Django classic or DRF ?
+By default, Django Silly Auth is set for DRF, but both Django 'classic' and DRF are supported by DSA. Configure DSA through a settings.SILLY_AUTH variable.
 
 ## Custom User Model
 
@@ -5,6 +7,9 @@ You must have a custom model User created somewhere and then mix it with the pro
 (explained in [installation](https://github.com/byoso/django_silly_auth/wiki/Installation))
 
 ## Credentials behavior
+
+The choice of DSA is to allow the user to log in with either his email or his username in the same field. This behavior can not be changed, so if you decide to use DSA, you have to go with it. This behavior implies the technical choices explained below.
+
 ### For user creation
 
 Creating a user with DSA requires both:

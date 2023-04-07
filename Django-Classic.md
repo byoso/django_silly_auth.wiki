@@ -53,6 +53,7 @@ SILLY_AUTH = {
     # ...
     CLASSIC_INDEX = "my_project/index.html",
     CLASSIC_ACCOUNT = "my_project/account.html"
+}
 ```
 
 

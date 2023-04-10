@@ -39,11 +39,12 @@ USE_I18N = True
 ```python
 from django.conf.urls.i18n import i18n_patterns
 urlpattherns = [
-    #...
+    #...admin, your views, etc...
+    path('', include('django_silly_auth.urls'))
 ]
 
 urlpatterns += i18n_patterns(
-     path('', include('some_app.urls')),                            
+     path('', include('django_silly_auth.urls')),                            
 )
 
 ```

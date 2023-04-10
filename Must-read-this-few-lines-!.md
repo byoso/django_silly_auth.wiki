@@ -1,5 +1,5 @@
-## Django classic or DRF ?
-By default, Django Silly Auth is set for DRF, but both Django 'classic' and DRF are supported by DSA. Configure DSA through a settings.SILLY_AUTH variable.
+## Django Silly Auth's choices
+DSA has made some choices that can not be changed, so, read this before you go with it.
 
 ## Custom User Model
 

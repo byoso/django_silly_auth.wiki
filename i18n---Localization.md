@@ -27,6 +27,12 @@ LANGUAGES = (
 LOCALE_PATHS = [
     "django_silly_auth/locale", 
 ]
+
+
+LANGUAGE_CODE = 'en' # or 'fr' or whatever you prefer.
+
+USE_I18N = True
+
 ```
 
 **urls.py**

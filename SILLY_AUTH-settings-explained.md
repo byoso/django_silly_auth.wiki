@@ -27,7 +27,7 @@ Good for production, you'll have to set up a few more things:
 - `CLASSIC_INDEX` = <your actual index template>, eg: "a_django_template_path/index.html"
 - `CLASSIC_ACCOUNT` = <your account index template>, if you don't have one, set the same as your index.
 - `TEMPLATES_TITLE` = "D.S. AUTH",  # title for the provided templates
-- `BASE_TEMPLATE` = "silly_auth/_base.html",  # change this to your own base template, note that you can copy and overload the one from templates/silly_auth/_test/_base.html to start quickly.
+- `BASE_TEMPLATE` = "silly_auth/_base.html",  # change this to your own base template, note that you can copy and overload to your taste the one from `django_silly_auth/templates/silly_auth/_test/_base.html` to start quickly. 
 
 ## "SPA":
 Use this one if you are building a SPA, DSA will not use classic views at all, but endpoints instead. Set this:

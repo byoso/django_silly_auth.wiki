@@ -76,7 +76,7 @@ SILLY_AUTH = {
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('auth/', include('django_silly_auth.urls')),  # <- here
+    path('', include('django_silly_auth.urls')),  # <- here
 ]
 
 

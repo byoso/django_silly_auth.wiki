@@ -1,71 +1,73 @@
-# settings
+# SILLY_AUTH generalities
+All the settings of DSA are done in your settings.SILLY_AUTH variable, every time it is said configure "FOO = BAR" means that:
 
-Let's go more in depth into the settings `SILLY_AUTH` in the **settings.py**. First, it is optionnal, if you want to use DSA with its 'out-of-the-box' settings for DRF, just don't include this in your **settings.py**. If you use django classic only, see the [minimum settings here.](https://github.com/byoso/django_silly_auth/wiki/Minimal-projects-examples)
+**settings.py**
+```python
+SILLY_AUTH = {
+    "FOO": BAR,
+}
+```
 
+# AUTO_SET
+
+The best way to start is to use AUTO_SET:
+**settings.py**
+```python
+SILLY_AUTH = {
+    "AUTO_SET": "TEST",
+}
+```
+`AUTO_SET` can take 4 values:
+
+## "TEST":  
+Default setting, just run your server and play with it to see what it can do with classic vues.
+
+## "CLASSIC":  
+Good for production, you'll have to set up a few more things:
+- `CLASSIC_INDEX` = <your actual index template>, eg: "a_django_template_path/index.html"
+- `CLASSIC_ACCOUNT` = <your account index template>, if you don't have one, set the same as your index.
+- `TEMPLATES_TITLE` = "D.S. AUTH",  # title for the provided templates
+- `BASE_TEMPLATE` = "silly_auth/_base.html",  # change this to your own base template, note that you can copy and overload the one from templates/silly_auth/_test/_base.html to start quickly.
+
+## "SPA":
+Use this one if you are building a SPA, DSA will not use classic views at all, but endpoints instead. Set this:
+- `SPA_EMAIL_LOGIN_LINK` = "http://your spa adress/",  # + <jwt_token>" The address of you SPA that will receive GET requests with a token from confirmations emails. This jwt token will be used to login without password, only from an email confirmed connection.
+
+## "SILLY"
+Hybrid monster between classic and spa, it will use drf, but the confirmation links in the emails will lead to classic views, it can be an option while in development before switching to "SPA".
+- `SILLY_LINK_TO_SPA` = "http://your spa adress", the link will be included in the confirmations templates to redirect the user to your SPA.
+
+## In all cases
+You should add this:
+- `SITE_NAME` = "The Name of the site", that will be used in the emails and some classic views.
+
+
+# settings in detail
+
+The AUTO_SET is the best way, once it is set, the specified options will override the ones normaly taken by the AUTO_SET, choose wisely. The values here are the default ones.
+
+**settings.py**
 ```python
 
 SILLY_AUTH = {
-    # General settings
+    # Quick settings
+    "AUTO_SET": 'TEST',  # 'CLASSIC', 'SPA', 'SILLY or 'TEST'
+    "DSA_PREFIX": 'auth/',
+
+    # Secondary settings
     "SITE_NAME": None,  # str used in templates if provided
-    "SITE_URL": None,  # http:// entry url ('index') used in templates if provided
-    "USE_DRF": True,  # False for only classic django views
-    "FULL_CLASSIC": False,  # False if you use DRF, for Django classic True gets you all out of the box.
-    "BASE_TEMPLATE": "silly_auth/_base.html",  # if you use the provided templates
-    #  DSA dev only, FULL_CLASSIC testing base template:
-    # "BASE_TEMPLATE": "silly_auth/_test/_base.html",
+    "DELETE_UNCONFIRMED_TIME": 24.0,  # hours after what an unconfirmed account is deleted, O to set off
+
+    # Classic settings
+    "USE_CLASSIC": True,
+        # redirections
+    "USE_CLASSIC_INDEX": True,  # if False, your index route must have the name='classic_index'
+    "USE_CLASSIC_ACCOUNT": True,  # if False, your account route must have the name='classic_account'
+        # templates settings
     "TEMPLATES_TITLE": "D.S. AUTH",  # title if you use the provided templates
-
-
-    # For development,
-    "TEST_TEMPLATES": False,  # for dev only,  opens 2 "_test/" endpoints
-    "GET_ALL_USERS": False,  # True for dev tests only, opens the GET 'users/' endpoint
-    "PRINT_WARNINGS": True,  # print warnings to terminal
-
-    # emails settings
-    "EMAIL_TERMINAL_PRINT": True,  # print emails to terminal
-    "EMAIL_VALID_TIME": 600,  # seconds
-
-    # login / logout (DRF views if USE_DRF == True)
-    "ALLOW_LOGIN_ENDPOINT": True,  # activate this endpoint
-    "LOGIN_REDIRECT": None,  # set an endpoint to redirect to after successfull login
-    "ALLOW_LOGOUT_ENDPOINT": True,  # activate this endpoint
-
-    # account creation (DRF views if USE_DRF == True)
-    "ALLOW_CREATE_USER_ENDPOINT": True,  # activate this endpoint
-    "ALLOW_EMAIL_CONFIRM_ENDPOINT": True,  # activate this 'GET' endpoint (hook for email link)
-    "EMAIL_SEND_ACCOUNT_CONFIRM_LINK": True,
-    "ACCOUNT_CONFIRMED_REDIRECT": None,
-    "EMAIL_CONFIRM_ACCOUNT_TEMPLATE":
-        "silly_auth/emails/confirm_email.txt",
-
-    # password reset (forgotten password, contains classic views, accepts GET from email link)
-    "ALLOW_RESET_PASSWORD_ENDPOINT": True,  # activate this endpoint
-    "EMAIL_SEND_PASSWORD_RESET_LINK": True,
-    "EMAIL_RESET_PASSWORD_TEMPLATE":  # email template
-        "silly_auth/emails/request_password_reset.txt",
-    #   default frontend are classic django views, you can change it to
-    #   your own views and/or templates
-    "RESET_PASSWORD_ENDPOINT": "auth/password/reset/",
-    "RESET_PASSWORD_TEMPLATE": "silly_auth/reset_password.html",
-    "RESET_PASSWORD_DONE_TEMPLATE": "silly_auth/reset_password_done.html",
-
-    # password change (DRF view)
-    "ALLOW_CHANGE_PASSWORD_ENDPOINT": True,  # activate this endpoint
-
-    # email change (DRF view)
-    "ALLOW_CHANGE_EMAIL_ENDPOINT": True,  # activate this endpoint
-    "EMAIL_SEND_NEW_EMAIL_CONFIRM_LINK": True,
-
-    "ALLOW_CONFIRM_NEW_EMAIL_HOOK_ENDPOINT": True,  # activate this 'GET' endpoint (hook for email link)
-    # if Flase, change this:
-    "CONFIRM_NEW_EMAIL_HOOK_ENDPOINT": "confirm_new_email/<token>/",  # default is a classic view
-    "NEW_EMAIL_CONFIRM_TEMPLATE": "silly_auth/new_email_confirm.html",  # if new email hook activated
-    "NEW_EMAIL_CONFIRMED_DONE_TEMPLATE": "silly_auth/new_email_confirmed_done.html",  # if new email hook activated
-
-    # FULL_CLASSIC templates, if you use FULL_CLASSIC == True, change this to your own templates
-    "USE_CLASSIC_INDEX": True,  # if False, your url route must have the name='classic_index'
+    "BASE_TEMPLATE": "silly_auth/_base.html",  # if you use the provided templates
+        # templates paths
     "CLASSIC_INDEX": "silly_auth/classic/index.html",
-    "USE_CLASSIC_ACCOUNT": True,  # if False, your url route must have the name='classic_account'
     "CLASSIC_ACCOUNT": "silly_auth/classic/account.html",
     "CLASSIC_SIGNUP": "silly_auth/classic/signup.html",
     "CLASSIC_LOGIN": "silly_auth/classic/login.html",
@@ -75,6 +77,60 @@ SILLY_AUTH = {
     "CLASSIC_RESET_PASSWORD": "silly_auth/classic/reset_password.html",
     "CLASSIC_REQUEST_RESEND_ACCOUNT_CONFIRMATION_EMAIL": "silly_auth/classic/request_resend_account_confirmation_email.html",
 
+    # DRF settings
+    "USE_DRF": False,  # False for only classic django views
+    "CONFIRMATION_METHOD": 'GET',  # 'GET' or 'POST'
+    "ALLOW_CREATE_USER_ENDPOINT": True,  # activate this endpoint
+
+    # pure SPA only:
+    "SPA_EMAIL_LOGIN_LINK": "http://your spa adress/",  # + <jwt_token>",
+
+
+    # Silly settings
+    "USE_SILLY": False,
+    "SILLY_LINK_TO_SPA": None,  # link used in templates to get back to your SPA
+
+    # emails settings
+    "EMAIL_TERMINAL_PRINT": True,  # print emails to terminal
+    "EMAIL_VALID_TIME": 1200,  # seconds
+    "EMAIL_CONFIRM_ACCOUNT_TEMPLATE":
+        "silly_auth/emails/confirm_email.txt",
+    "EMAIL_RESET_PASSWORD_TEMPLATE":  # email template
+        "silly_auth/emails/request_password_reset.txt",
+
+    # For development,
+    "TEST_TEMPLATES": False,  # for dev only,  opens 2 "_test/" endpoint
+    "VERBOSE": False,  # prints to terminal : imports
 }
 
 ```
+# AUTO_SET in detail
+
+```python
+
+    case "CLASSIC":
+        SILLY_AUTH_SETTINGS["USE_DRF"] = False
+        SILLY_AUTH_SETTINGS["USE_CLASSIC"] = True
+        SILLY_AUTH_SETTINGS["CONFIRMATION_METHOD"] = 'GET'
+
+    case "SPA":
+        SILLY_AUTH_SETTINGS["USE_DRF"] = True
+        SILLY_AUTH_SETTINGS["USE_CLASSIC"] = False
+        SILLY_AUTH_SETTINGS["CONFIRMATION_METHOD"] = 'POST'
+
+    case "SILLY":
+        SILLY_AUTH_SETTINGS["USE_DRF"] = True
+        SILLY_AUTH_SETTINGS["USE_CLASSIC"] = False
+        SILLY_AUTH_SETTINGS["CONFIRMATION_METHOD"] = 'GET'
+        SILLY_AUTH_SETTINGS["USE_SILLY"] = True
+
+    case "TEST":
+        SILLY_AUTH_SETTINGS["USE_DRF"] = False
+        SILLY_AUTH_SETTINGS["USE_CLASSIC"] = True
+        SILLY_AUTH_SETTINGS["CONFIRMATION_METHOD"] = 'GET'
+        SILLY_AUTH_SETTINGS["BASE_TEMPLATE"] = "silly_auth/_test/_base.html"
+        SILLY_AUTH_SETTINGS["TEST_TEMPLATES"] = True
+        SILLY_AUTH_SETTINGS["VERBOSE"] = True
+```
+
+

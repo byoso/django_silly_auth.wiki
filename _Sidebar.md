@@ -10,5 +10,3 @@
 
 ## [API Endpoints](https://github.com/byoso/django_silly_auth/wiki/API-endpoints)
 ## [Django Classic](https://github.com/byoso/django_silly_auth/wiki/Django-Classic)
-
-## [Minimal projects examples](https://github.com/byoso/django_silly_auth/wiki/Minimal-projects-examples)

@@ -9,4 +9,7 @@
 ## [Configure the emails of the site](https://github.com/byoso/django_silly_auth/wiki/Configure-the-emails-of-the-site)
 
 ## [API Endpoints](https://github.com/byoso/django_silly_auth/wiki/API-endpoints)
+
 ## [Django Classic](https://github.com/byoso/django_silly_auth/wiki/Django-Classic)
+
+## [Internationalization 'i18n'](https://github.com/byoso/django_silly_auth/wiki/i18n---Localization)

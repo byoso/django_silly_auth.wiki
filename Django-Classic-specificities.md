@@ -1,8 +1,5 @@
 
-## Overload CLASSIC_INDEX and CLASSIC_ACCOUNT templates
-### Overload the templates
-Even if you keep USE_CLASSIC_INDEX and USE_CLASSIC_ACCOUNT True, you absolutely must change the templates to your own ones in CLASSIC_INDEX and CLASSIC_ACCOUNT, the provided ones are too generic to be used, the index is the first page of your project, it deserves some attention.
-
+## Overload CLASSIC_INDEX and CLASSIC_ACCOUNT
 
 ### Overload the views properly
 Set USE_CLASSIC_INDEX / ACCOUNT to False, make your own views, but **be sure to route the url with the names `classic_index` or `classic_account`**, otherwise the redirections with the rest of DSA will not work.

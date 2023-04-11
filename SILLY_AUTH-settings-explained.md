@@ -11,6 +11,7 @@ SILLY_AUTH = {
 # AUTO_SET
 
 The best way to start is to use AUTO_SET:
+
 **settings.py**
 ```python
 SILLY_AUTH = {

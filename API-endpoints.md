@@ -1,38 +1,49 @@
 
-## Endpoints
-'auth/' (or wherever you included django_silly_auth.urls) +
+# Endpoints
 
-|Endpoint / SILLY_AUTH config | method | form-data | Permission | Effects |
+## Prefix
+
+By default, the DSA prefix is 'auth/', it can be set differently through `SILLY_AUTH['DSA_PREFIX'] = "elsewhere/"`. The given endpoints are coming after this prefix.
+
+Only the Django 'classic' endpoint for "index" has no prefix.
+
+## API endpoints
+
+This endpoints are available if `SILLY_AUTH['AUTO_SET'] = 'SPA' (or 'SILLY')` or `SILLY_AUTH['USE_DRF'] = True.`
+
+|Endpoint | method | form-data | Permission | Effects |
 |---|---|---|---|---|
-ALLOW_LOGIN_ENDPOINT = True
-| `token/login/` | POST | credential, password | - | get a jwt token |
-ALLOW_LOGOUT_ENDPOINT = True
+| `token/login/` | POST | credential, password | - | get an authentication token |
 | `token/logout/` | GET | - | IsAuthenticated | force delete token |
-ALLOW_CREATE_USER_ENDPOINT
-| `users/` | GET | - | - | if GET_ALL_USERS = True: get all users (use only for dev) |
-| `users/` | POST | username, email, password | - | Create a new user |
-ALLOW_EMAIL_CONFIRM_ENDPOINT = True
-| `confirm_email/<token>/` | GET | - | - | activate from the email link, set user.confirmed to True |
-RESET_PASSWORD_ENDPOINT = True
 | `password/request_reset/` | POST | credential | - | send a reset email |
-| `RESET_PASSWORD_ENDPOINT/<token>/` | GET | - | - | recieve the password reset token, change this endpoint for a SPA |
-| `password/reset/done/` | GET | - | - | confirm reset done with a template, not used if ALLOW_RESET_PASSWORD_ENDPOINT = False |
-ALLOW_CHANGE_PASSWORD_ENDPOINT = True
 | `password/change/` | POST | password, password2 | IsAuthenticated | Change the password |
-ALLOW_CHANGE_EMAIL_ENDPOINT = True
+|`email/confirm_email/resend/`| POST | credential | - | resend the confirmation email |
 | `email/request_change/` | POST | email | IsAuthenticated | Send a confirmation email for activating the new email |
-| `email/change/done/` | GET |  |  | Displays a confirmation template |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
 
-## Credential
+
+### Special API endpoints
+
+|Endpoint | method | form-data | Permission | Effects |
+|---|---|---|---|---|
+| `users/` | POST | username, email, password | - | Create a new user |
+| `login_with_jwt/<token>/` | POST | - | - | login from an email link, sets user.confirmed to True |
+
+
+- 'users/' (POST) here can be disabled with `SILLY_AUTH['ALLOW_CREATE_USER_ENDPONT'] = False`, so you can replace it with a more specific one related to your application.
+- login_with_jwt: this endopints will log in the user without password, this endpoint is used for passwords resets and accounts confirmations. By default, it is set to work with a SPA, this is why it is a POST method. This endpoint is disabled if `SILLY_AUTH['CONFIRMATION_METHOD'] = 'GET'`. Note that this endpoint requires to set `SILLY_AUTH['SPA_EMAIL_LOGIN_LINK'] = <http://your SPA page that handles the token>`, and then your SPA will have to call the endoint with POST and the token.
+
+## `credential`
 `credential` is a field that expects an email OR a username, both can match as well.
 
-## Autorization with jwt token
+## `IsAuthenticated`
 If `IsAuthenticated` is needed, add this in your headers:
-```
-key: Authorization
+- key: `Authorization`
+- value: `Token {the token}`
 
-value: Token {the token}
-```
+
+## 'SILLY' endpoints
+
+The 'SILLY' choice is some sort of a development feature, but it doesn't seem to be a good idea to use it in production.
+
+If you choosed to use AUTO_SET = 'SILLY' instead of AUTO_SET = 'SPA', it will disable the `login_with_jwt` endpoint, and replace it by some classic views instead. It means that django must be configured to serve classic views properly.
+

@@ -3,7 +3,7 @@
 
 ## Prefix
 
-By default, the DSA prefix is `'auth/'`, it can be set differently through `SILLY_AUTH['DSA_PREFIX'] = "elsewhere/"`. The given endpoints are coming after this prefix.
+By default, the DSA prefix is `auth/`, it can be set differently through `SILLY_AUTH['DSA_PREFIX'] = "elsewhere/"`. The given endpoints are coming after this prefix.
 
 Only the Django 'classic' endpoint for "index" has no prefix.
 

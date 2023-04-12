@@ -34,6 +34,18 @@ Good for production, you'll have to set up a few more things:
 Use this one if you are building a SPA, DSA will not use classic views at all, but endpoints instead. Set this:
 - `SPA_EMAIL_LOGIN_LINK` = "http://your spa adress/",  # + <jwt_token>" The address of you SPA that will receive GET requests with a token from confirmations emails. This jwt token will be used to login without password, only from an email confirmed connection.
 
+**A short example:**
+```
+# If you set:
+SILLY_AUTH = {
+    "SPA_EMAIL_LOGIN_LINK": "http://my_endpoint/"
+}
+```
+When a user clicks the email confirmation link, he sends a GET request like that:
+```sh
+GET http://my_endpoint/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjgwNz...(and more)
+```
+
 ## "SILLY"
 Hybrid monster between classic and spa, it will use drf, but the confirmation links in the emails will lead to classic views, it can be an option while in development before switching to "SPA".
 - `SILLY_LINK_TO_SPA` = "http://your spa adress", the link will be included in the confirmations templates to redirect the user to your SPA.

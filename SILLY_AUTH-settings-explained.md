@@ -65,7 +65,7 @@ The AUTO_SET is the best way, once it is set, the specified options will overrid
 SILLY_AUTH = {
     # Quick settings
     "AUTO_SET": 'TEST',  # 'CLASSIC', 'SPA', 'SILLY or 'TEST'
-    "DSA_PREFIX": 'auth/', # only the CLASSIC_INDEX view has a blank prefix, it's the normal entry point in a classic site.
+    "DSA_PREFIX": 'auth/',  # only the CLASSIC_INDEX view has a blank prefix, it's the entry point in a classic site.
 
     # Secondary settings
     "SITE_NAME": None,  # str used in templates if provided
@@ -94,6 +94,8 @@ SILLY_AUTH = {
     "USE_DRF": False,  # False for only classic django views
     "CONFIRMATION_METHOD": 'GET',  # 'GET' or 'POST'
     "ALLOW_CREATE_USER_ENDPOINT": True,  # activate this endpoint
+    "ALLOW_MY_INFOS_ENDPOINT": True,  # activate this endpoint
+    "ALLOW_DELETE_ME_ENDPOINT": True,  # activate this endpoint
 
     # pure SPA only:
     "SPA_EMAIL_LOGIN_LINK": "http://your spa adress/",  # + <jwt_token>",

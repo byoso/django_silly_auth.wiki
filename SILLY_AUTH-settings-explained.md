@@ -40,7 +40,9 @@ Use this one if you are building a SPA, DSA will not use classic views at all, b
 ```
 # If you set:
 SILLY_AUTH = {
-    "SPA_EMAIL_LOGIN_LINK": "http://my_endpoint/"
+    "AUTO_SET": "SPA",
+    "SPA_EMAIL_LOGIN_LINK": "http://my_endpoint/",
+    #...
 }
 ```
 When a user clicks the email confirmation link, he sends a GET request like that:

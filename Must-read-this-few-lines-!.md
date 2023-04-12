@@ -27,7 +27,7 @@ DSA creates new users with `is_active = True` and `is_confirmed = False`. All DS
 
 ## SillyAuthUserMixin constraints
 
-### General restrictions
+### General constraints
 
 Both `username` and `email` are unique, if you want to overload the mixin, take a look at the code before breaking DSA.
 

@@ -18,6 +18,8 @@ SILLY_AUTH = {
     "AUTO_SET": "TEST",
 }
 ```
+Whatever is your choice, if you set both AUTO_SET and additional settings,the additional settings will override the ones set by the AUTO_SET.
+
 `AUTO_SET` can take 4 values:
 
 ## "TEST":  

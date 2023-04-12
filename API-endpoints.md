@@ -43,6 +43,8 @@ If `IsAuthenticated` is needed, add this in your headers:
 - key: `Authorization`
 - value: `Token {the token}`
 
+## `jwt_token`
+The token expected here is the one given in the confirmation emails links. Your SPA must get it from the link to use it.
 
 ## 'SILLY' endpoints
 

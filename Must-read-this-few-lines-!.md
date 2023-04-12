@@ -25,7 +25,7 @@ Creating a user with DSA requires both:
 ### is_active and is_confirmed
 DSA creates new users with `is_active = True` and `is_confirmed = False`. All DSA is based on `is_confirmed`. Setting a `user.is_active = False` will simply ban the user from all authentication possible. When an unconfirmed user still have the possibility to get confirmed back, only the admin can reactivate an inactive user.
 
-## SillyAuthUserMixin restrictions
+## SillyAuthUserMixin constraints
 
 ### General restrictions
 

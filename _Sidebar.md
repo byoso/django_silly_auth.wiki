@@ -10,6 +10,6 @@
 
 ## [API Endpoints](https://github.com/byoso/django_silly_auth/wiki/API-endpoints)
 
-## [Django Classic](https://github.com/byoso/django_silly_auth/wiki/Django-Classic-specificities)
+## [Django Classic specificities](https://github.com/byoso/django_silly_auth/wiki/Django-Classic-specificities)
 
 ## [Internationalization 'i18n'](https://github.com/byoso/django_silly_auth/wiki/i18n---Localization)

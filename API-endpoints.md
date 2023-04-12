@@ -14,11 +14,14 @@ This endpoints are available if `SILLY_AUTH['AUTO_SET'] = 'SPA' (or 'SILLY')` or
 |Endpoint | method | form-data | Permission | Effects |
 |---|---|---|---|---|
 | `token/login/` | POST | credential, password | - | get an authentication token |
-| `token/logout/` | GET | - | IsAuthenticated | force delete token |
-| `password/request_reset/` | POST | credential | - | send a reset email |
-| `password/change/` | POST | password, password2 | IsAuthenticated | Change the password |
-|`email/confirm_email/resend/`| POST | credential | - | resend the confirmation email |
-| `email/request_change/` | POST | email | IsAuthenticated | Send a confirmation email for activating the new email |
+| `token/logout/` | GET | - | IsAuthenticated | forces delete token |
+| `password/request_reset/` | POST | credential | - | sends a reset email |
+| `password/change/` | POST | password, password2 | IsAuthenticated | Changes the password |
+| `username/change/` | POST | username | IsAuthenticated | Changes the username |
+|`email/confirm_email/resend/`| POST | credential | - | resends the confirmation email |
+| `email/request_change/` | POST | email | IsAuthenticated | Sends a confirmation email for activating the new email |
+| `users/my_infos/` | GET | - | IsAuthenticated | returns the user's infos |
+| `users/delete_me/` | DELETE | - | IsAuthenticated | deletes the user |
 
 
 ### Special API endpoints
@@ -26,11 +29,11 @@ This endpoints are available if `SILLY_AUTH['AUTO_SET'] = 'SPA' (or 'SILLY')` or
 |Endpoint | method | form-data | Permission | Effects |
 |---|---|---|---|---|
 | `users/` | POST | username, email, password | - | Create a new user |
-| `login_with_jwt/<token>/` | POST | - | - | login from an email link, sets user.confirmed to True |
+| `login_with_jwt/<token>/` | POST | credential, jwt_token | - | login from an email link, sets user.confirmed to True |
 
 
 - 'users/' (POST) here can be disabled with `SILLY_AUTH['ALLOW_CREATE_USER_ENDPONT'] = False`, so you can replace it with a more specific one related to your application.
-- login_with_jwt: this endopints will log in the user without password, this endpoint is used for passwords resets and accounts confirmations. By default, it is set to work with a SPA, this is why it is a POST method. This endpoint is disabled if `SILLY_AUTH['CONFIRMATION_METHOD'] = 'GET'`. Note that this endpoint requires to set `SILLY_AUTH['SPA_EMAIL_LOGIN_LINK'] = <http://your SPA page that handles the token>`, and then your SPA will have to call the endoint with POST and the token.
+- login_with_jwt: this endopints will log in the user without password, this endpoint is used for passwords resets and accounts confirmations. It returns both a message and an valid auth token. By default, it is set to work with a SPA, this is why it is a POST method. This endpoint is disabled if `SILLY_AUTH['CONFIRMATION_METHOD'] = 'GET'`. Note that this endpoint requires to set `SILLY_AUTH['SPA_EMAIL_LOGIN_LINK'] = <http://your SPA page that handles the token>`, and then your SPA will have to call the endoint with POST and the token.
 
 ## `credential`
 `credential` is a field that expects an email OR a username, both can match as well.

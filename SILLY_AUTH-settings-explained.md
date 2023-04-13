@@ -15,14 +15,14 @@ The best way to start is to use AUTO_SET:
 **settings.py**
 ```python
 SILLY_AUTH = {
-    "AUTO_SET": "TEST",
+    "AUTO_SET": "TRY",
 }
 ```
 Whatever is your choice, if you set both AUTO_SET and additional settings,the additional settings will override the ones set by the AUTO_SET.
 
 `AUTO_SET` can take 4 values:
 
-## "TEST":  
+## "TRY":  
 Default setting, just run your server and play with it to see what it can do with classic vues.
 
 ## "CLASSIC":  
@@ -30,7 +30,7 @@ Good for production, you'll have to set up a few more things:
 - `CLASSIC_INDEX` = <your actual index template>, eg: "a_django_template_path/index.html"
 - `CLASSIC_ACCOUNT` = <your account index template>, if you don't have one, set the same as your index.
 - `TEMPLATES_TITLE` = "D.S. AUTH",  # title for the provided templates
-- `BASE_TEMPLATE` = "silly_auth/_base.html",  # change this to your own base template, note that you can copy and overload to your taste the one from `django_silly_auth/templates/silly_auth/_test/_base.html` to start quickly. 
+- `BASE_TEMPLATE` = "silly_auth/_base.html",  # change this to your own base template, note that you can copy and overload to your taste the one from `django_silly_auth/templates/silly_auth/_try/_base.html` to start quickly. 
 
 ## "SPA":
 Use this one if you are building a SPA, DSA will not use classic views at all, but endpoints instead. Set this:
@@ -53,7 +53,10 @@ GET http://my_endpoint/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjgwNz...(an
 
 ## "SILLY"
 Hybrid monster between classic and spa, it will use drf, but the confirmation links in the emails will lead to classic views, it can be an option while in development before switching to "SPA".
-- `SILLY_LINK_TO_SPA` = "http://your spa adress", the link will be included in the confirmations templates to redirect the user to your SPA.
+- `SILLY_LINK_TO_SPA` = "http://your spa address", the link will be included in the confirmations templates to redirect the user to your SPA.
+
+## "TEST"
+For DSA development, opens all the urls to perform the tests.
 
 ## In all cases
 You should add this:
@@ -62,7 +65,7 @@ You should add this:
 
 # settings in detail
 
-The AUTO_SET is the best way, once it is set, the specified options will override the ones normaly taken by the AUTO_SET, choose wisely. The values here are the default ones.
+The AUTO_SET is the best way, once it is set, the specified options will override the ones normally taken by the AUTO_SET, choose wisely. The values here are the default ones.
 
 **settings.py**
 ```python

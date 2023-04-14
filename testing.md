@@ -1,4 +1,6 @@
 # Running the tests
+`pip install coverage`
+
 
 **settings.py**
 ```python

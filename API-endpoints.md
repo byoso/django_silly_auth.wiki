@@ -50,7 +50,7 @@ The token expected here is the one given in the confirmation emails links. Your 
 All the api route names in DSA follow the same convention. The route name is the same as the uri, without the DSA_PREFIX, and replacing the "/" by "_", without the trailing "/".
 
 e.g:
-|Endpont uri| route name|
+|Endpoint uri| route name|
 |-|-|
 |`users/`|'users'|
 |`token/login/`| 'token_login'|

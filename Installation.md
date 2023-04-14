@@ -55,14 +55,9 @@ if EMAIL_IS_CONFIGURED:
 else:
     EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
-################   the following is optional  ##################################################
-
-
-
-# Optional, only write the ones you need to change
-# here the given values are the default ones.
 
 SILLY_AUTH = {
+    'AUTO-SET': 'TRY', # this setting for just trying, 'CLASSIC' or 'SPA' are the actual good settings.
     # set here the keys / values that you need
 }
 

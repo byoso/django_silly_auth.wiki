@@ -13,3 +13,5 @@
 ## [Django Classic specificities](https://github.com/byoso/django_silly_auth/wiki/Django-Classic-specificities)
 
 ## [Internationalization 'i18n'](https://github.com/byoso/django_silly_auth/wiki/i18n---Localization)
+
+## [DSA's tests](https://github.com/byoso/django_silly_auth/wiki/testing)

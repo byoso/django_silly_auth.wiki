@@ -168,6 +168,7 @@ match auto_set:
         SILLY_AUTH_SETTINGS["USE_SILLY"] = True
         SILLY_AUTH_SETTINGS["CONFIRMATION_METHOD"] = 'GET'
         SILLY_AUTH_SETTINGS["BASE_TEMPLATE"] = "silly_auth/_try/_base.html"
+        SILLY_AUTH_SETTINGS["EMAIL_TERMINAL_PRINT"] = False
 ```
 
 

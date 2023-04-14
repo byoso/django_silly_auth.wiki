@@ -46,7 +46,7 @@ If `IsAuthenticated` is needed, add this in your headers:
 ## `jwt_token`
 The token expected here is the one given in the confirmation emails links. Your SPA must get it from the link to use it.
 
-## Route Names and 'reverse'
+## Route names
 All the api route names in DSA follow the same convention. The route name is the same as the uri, without the DSA_PREFIX, and replacing the "/" by "_", without the trailing "/".
 
 e.g:

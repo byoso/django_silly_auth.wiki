@@ -1,6 +1,8 @@
 
 # Endpoints
 
+This endpoints come with the settings `"AUTO_SET": "SPA"`, or `"USE_DRF": True`.
+
 ## Prefix
 
 By default, the DSA prefix is `auth/`, it can be set differently through `SILLY_AUTH['DSA_PREFIX'] = "elsewhere/"`. The given endpoints are coming after this prefix.

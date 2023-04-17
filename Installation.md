@@ -35,6 +35,9 @@ INSTALLED_APPS = [
     'django_silly_auth',
 ]
 
+# at least for the migrations
+USE_I18N = True
+
 # and add this
 AUTH_USER_MODEL = '<wherever is your model>.User'
 

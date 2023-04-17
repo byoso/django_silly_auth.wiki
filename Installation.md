@@ -57,7 +57,7 @@ else:
 
 
 SILLY_AUTH = {
-    'AUTO-SET': 'TRY', # this setting for just trying, 'CLASSIC' or 'SPA' are the actual good settings.
+    'AUTO_SET': 'TRY', # this setting for just trying, 'CLASSIC' or 'SPA' are the actual good settings.
     # set here the keys / values that you need
 }
 

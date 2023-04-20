@@ -15,7 +15,7 @@ All the error messages provided by DSA follow the same pattern.
 }
 
 ```
-An error message object contains some topics (here 'username' and 'password'), each topic have a list of values containing the actual errors.
+An error message object contains some topics (here 'username' and 'password'), each topic have a list containing the actual errors.
 
 ## Handle it with axios
 
@@ -25,8 +25,6 @@ An error message object contains some topics (here 'username' and 'password'), e
 ```js
 export default {
   name: 'LoginView',
-  components: {
-  },
   data() {
     return {
       credential: '',
@@ -36,7 +34,7 @@ export default {
   },
   methods: {
     onSubmit() {
-      this.errors = [];
+      this.errors = []; // re-init the errors
       axios.post('auth/token/login/', {
         credential: this.credential,
         password: this.password,
@@ -53,6 +51,9 @@ export default {
 }
 
 ```
+In the html part, the data values 'credential' and 'password' are used via v-model.
+
+
 **html**
 ```html
 

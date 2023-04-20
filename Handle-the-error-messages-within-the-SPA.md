@@ -15,7 +15,7 @@ All the error messages provided by DSA follow the same pattern.
 }
 
 ```
-An error message object contains some topics (here 'username' and 'password'), each topic has a list of values containing the actual errors.
+An error message object contains some topics (here 'username' and 'password'), each topic have a list of values containing the actual errors.
 
 ## Handle it with axios
 

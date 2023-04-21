@@ -42,7 +42,7 @@ The address of your SPA's endpoint that will receive GET requests with a token f
 # If you set:
 SILLY_AUTH = {
     "AUTO_SET": "SPA",
-    "SPA_EMAIL_LOGIN_LINK": "http://my_endpoint/",
+    "SPA_EMAIL_LOGIN_LINK": "http://my_domain.com/my_endpoint/", # adapt it if using a specific router mode in your SPA
     #...
 }
 ```

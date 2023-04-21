@@ -31,7 +31,7 @@ This endpoints are available if `SILLY_AUTH['AUTO_SET'] = 'SPA' (or 'SILLY')` or
 |Endpoint | method | form-data | Permission | Effects |
 |---|---|---|---|---|
 | `users/` | POST | username, email, password | - | Create a new user |
-| `login_with_jwt/<token>/` | POST | credential, jwt_token | - | login from an email link, sets user.confirmed to True |
+| `login_with_jwt/` | POST | credential, jwt_token | - | login from an email link, sets user.confirmed to True |
 
 
 - 'users/' (POST) here can be disabled with `SILLY_AUTH['ALLOW_CREATE_USER_ENDPONT'] = False`, so you can replace it with a more specific one related to your application.

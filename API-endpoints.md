@@ -34,7 +34,7 @@ This endpoints are available if `SILLY_AUTH['AUTO_SET'] = 'SPA' (or 'SILLY')` or
 | `login_with_jwt/` | POST | credential, jwt_token | - | login from an email link, sets user.is_confirmed to True |
 
 
-- 'users/' (POST) here can be disabled with `SILLY_AUTH['ALLOW_CREATE_USER_ENDPONT'] = False`, so you can replace it with a more specific one related to your application.
+- 'users/' (POST) here can be disabled with `SILLY_AUTH['ALLOW_CREATE_USER_ENDPOINT'] = False`, so you can replace it with a more specific one related to your application.
 - login_with_jwt: this endopints will log in the user without password, this endpoint is used for passwords resets and accounts confirmations. It returns both a message and an valid auth token. By default, it is set to work with a SPA, this is why it is a POST method. This endpoint is disabled if `SILLY_AUTH['CONFIRMATION_METHOD'] = 'GET'`. Note that this endpoint requires to set `SILLY_AUTH['SPA_EMAIL_LOGIN_LINK'] = <http://your SPA page that handles the token>`, and then your SPA will have to call the endpoint with POST.
 
 ## `credential`

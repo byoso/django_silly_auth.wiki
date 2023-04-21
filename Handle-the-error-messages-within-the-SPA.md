@@ -40,7 +40,6 @@ export default {
         password: this.password,
       })
       .then(response => {
-        this.servers = response.data;
         this.$store.commit('setToken', response.data.auth_token);
       })
       .catch(error => {

@@ -15,7 +15,7 @@ The best way to start is to use AUTO_SET:
 **settings.py**
 ```python
 SILLY_AUTH = {
-    "AUTO_SET": "TRY",
+    "AUTO_SET": "TRY",  # actually, only "CLASSIC" or "SPA" are used in a real project
 }
 ```
 Whatever is your choice, if you set both AUTO_SET and additional settings,the additional settings will override the ones set by the AUTO_SET.

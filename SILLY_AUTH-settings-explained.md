@@ -34,7 +34,7 @@ Good for production, you'll have to set up a few more things:
 
 ## "SPA":
 Use this one if you are building a SPA, DSA will not use classic views at all, but endpoints instead. Set this:
-- `SPA_EMAIL_LOGIN_LINK` = "http://your spa adress/",  # + <jwt_token>" 
+- `SPA_EMAIL_LOGIN_LINK` = "http://my_domain.com/my_endpoint/",  # + <jwt_token>" 
 The address of your SPA's endpoint that will receive GET requests with a token from confirmations emails. This jwt token will be used to login without password, only from an email confirmed connection.
 
 **A short example:**
@@ -48,7 +48,7 @@ SILLY_AUTH = {
 ```
 When a user clicks the email confirmation link, he sends a GET request like that:
 ```sh
-GET http://my_endpoint/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjgwNz...(and more)
+GET http://my_domain.com/my_endpoint/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjgwNz...(and more)
 ```
 
 ## "SILLY"

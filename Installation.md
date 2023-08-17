@@ -2,7 +2,7 @@
 ## 01 Install the package
 
 ```sh
-pip install django-silly-auth<2
+pip install django-silly-auth
 ```
 
 ## 02 Add the mixin to your user model

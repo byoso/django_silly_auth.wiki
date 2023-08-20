@@ -74,4 +74,23 @@ run
 ./manage.py migrate
 ```
 
+## 05 Include some buttons in your templates
+
+**my_index.html**
+```html
+
+{% if user.is_authenticated %}
+<a class="button is-warning" href="{% url 'classic_logout' %}">
+  Log out
+</a>
+{% else %}
+<a class="button is-primary" href="{% url 'classic_signup' %}">
+  <strong>Sign up</strong>
+</a>
+<a class="button is-light" href="{% url 'classic_login' %}">
+  Log in
+</a>
+{% endif %}
+```
+
 And you'll be good to go !

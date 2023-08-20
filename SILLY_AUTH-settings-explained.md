@@ -15,7 +15,7 @@ The best way to start is to use AUTO_SET:
 **settings.py**
 ```python
 SILLY_AUTH = {
-    "AUTO_SET": "TRY",  # actually, only "CLASSIC" or "SPA" are used in a real project
+    "AUTO_SET": "API",  # actually, only "CLASSIC" or "API" are used in a real project
 }
 ```
 Whatever is your choice, if you set both AUTO_SET and additional settings,the additional settings will override the ones set by the AUTO_SET.
@@ -32,17 +32,17 @@ Good for production, you'll have to set up a few more things:
 - `TEMPLATES_TITLE` = "D.S. AUTH",  # title for the provided templates
 - `BASE_TEMPLATE` = "silly_auth/_base.html",  # change this to your own base template, note that you can copy and overload to your taste the one from `django_silly_auth/templates/silly_auth/_try/_base.html` to start quickly. 
 
-## "SPA":
+## "API":
 Use this one if you are building a SPA, DSA will not use classic views at all, but endpoints instead. Set this:
-- `SPA_EMAIL_LOGIN_LINK` = "http://my_domain.com/my_endpoint/",  # + <jwt_token>" 
+- `API_EMAIL_LOGIN_LINK` = "http://my_domain.com/my_endpoint/",  # + <jwt_token>" 
 The address of your SPA's endpoint that will receive GET requests with a token from confirmations emails. This jwt token will be used to login without password, only from an email confirmed connection.
 
 **A short example:**
 ```
 # If you set:
 SILLY_AUTH = {
-    "AUTO_SET": "SPA",
-    "SPA_EMAIL_LOGIN_LINK": "http://my_domain.com/my_endpoint/",
+    "AUTO_SET": "API",
+    "API_EMAIL_LOGIN_LINK": "http://my_domain.com/my_endpoint/",
     #...
 }
 ```
@@ -53,7 +53,7 @@ GET http://my_domain.com/my_endpoint/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZC
 
 ## "SILLY"
 Hybrid monster between classic and spa, it will use drf, but the confirmation links in the emails will lead to classic views, it can be an option while in development before switching to "SPA".
-- `SILLY_LINK_TO_SPA` = "http://your spa address", the link will be included in the confirmations templates to redirect the user to your SPA.
+- `SILLY_LINK_TO_API` = "http://your spa address", the link will be included in the confirmations templates to redirect the user to your SPA.
 
 ## "TEST"
 For DSA development, opens all the urls to perform the tests.
@@ -72,7 +72,7 @@ The AUTO_SET is the best way, once it is set, the specified options will overrid
 
 SILLY_AUTH = {
     # Quick settings
-    "AUTO_SET": 'CLASSIC',  # 'CLASSIC', 'SPA', 'TRY', 'SILLY' or 'TEST'
+    "AUTO_SET": 'CLASSIC',  # 'CLASSIC', 'API', 'TRY', 'SILLY' or 'TEST'
     "DSA_PREFIX": 'auth/',  # only the CLASSIC_INDEX view has a blank prefix, it's the entry point in a classic site.
 
     # Secondary settings
@@ -110,13 +110,13 @@ SILLY_AUTH = {
     "ALLOW_DELETE_ME_ENDPOINT": True,  # activate this endpoint
     "USER_INFOS_EXCLUDE": ['password', 'id'],  # fields to exclude from the user infos
 
-    # pure SPA only:
-    "SPA_EMAIL_LOGIN_LINK": "http://your spa address/",  # + <jwt_token>",
+    # pure API only:
+    "API_EMAIL_LOGIN_LINK": "http://your spa address/",  # + <jwt_token>",
 
 
     # Silly settings
     "USE_SILLY": False,
-    "SILLY_LINK_TO_SPA": None,  # link used in templates to get back to your SPA
+    "SILLY_LINK_TO_API": None,  # link used in templates to get back to your SPA
 
     # emails settings
     "EMAIL_TERMINAL_PRINT": True,  # print emails to terminal
@@ -143,7 +143,7 @@ match auto_set:
         SILLY_AUTH_SETTINGS["USE_CLASSIC"] = True
         SILLY_AUTH_SETTINGS["CONFIRMATION_METHOD"] = 'GET'
 
-    case "SPA":
+    case "API":
         SILLY_AUTH_SETTINGS["USE_DRF"] = True
         SILLY_AUTH_SETTINGS["USE_CLASSIC"] = False
         SILLY_AUTH_SETTINGS["CONFIRMATION_METHOD"] = 'POST'

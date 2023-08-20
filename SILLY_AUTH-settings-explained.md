@@ -84,7 +84,7 @@ SILLY_AUTH = {
     # Classic settings
     "USE_CLASSIC": True,
         # redirections
-    "USE_CLASSIC_INDEX": True,  # if False, your index route must have the name='classic_index'
+    "USE_CLASSIC_INDEX": True,  # if False, your index route must have the name='classic_index' or change CLASSIC_INDEX_NAME
     "USE_CLASSIC_ACCOUNT": True,  # if False, your account route must have the name='classic_account'
         # templates settings
     "TEMPLATES_TITLE": "D.S. AUTH",  # title if you use the provided templates

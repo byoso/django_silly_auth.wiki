@@ -1,4 +1,4 @@
-## Installation 'classic'
+## Installation example 'classic'
 
 ## 01 Install the package
 

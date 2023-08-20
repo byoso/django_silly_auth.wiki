@@ -1,1 +1,72 @@
 ## Installation 'classic'
+
+## 01 Install the package
+
+```sh
+pip install django-silly-auth
+```
+
+## 02 Add the mixin to your user model
+
+Note that you need to have a custom user model created somewhere. The mixin is before the AbstractUser if you use one.
+
+**users/models.py** (or wherever is your custom user model)
+```python
+from django_silly_auth.mixins import SillyAuthUserMixin
+from django.contrib.auth.models import AbstractUser
+
+class User(SillyAuthUserMixin, AbstractUser):
+    pass
+
+```
+
+
+## 03 Settings and urls
+
+**settings.py**
+```python
+INSTALLED_APPS = [
+    # ...
+    'django_silly_auth',
+]
+
+# ...
+AUTH_USER_MODEL = '<wherever is your model>.User'
+
+
+## Site's email backend config
+EMAIL_IS_CONFIGURED = False
+
+if EMAIL_IS_CONFIGURED:
+    EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+else:
+    EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+```
+
+[Read about SILLY_AUTH settings here](https://github.com/byoso/django_silly_auth/wiki/SILLY_AUTH-settings-explained)
+
+
+**urls.py**
+```python
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('django_silly_auth.urls')),  # <- here
+]
+
+
+```
+You should now [configure the emails](https://github.com/byoso/django_silly_auth/wiki/Configure-the-emails-of-the-site)
+
+## 04 Migrations
+
+Your AUTH_USER_MODEL have been modified by the mixin, so you need to make the migrations for the app containing your custom user model.
+
+run
+```sh
+./manage.py makemigrations <your custom user containing app>
+./manage.py migrate
+```
+
+And you'll be good to go !

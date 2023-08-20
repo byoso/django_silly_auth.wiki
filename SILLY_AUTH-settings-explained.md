@@ -72,7 +72,7 @@ The AUTO_SET is the best way, once it is set, the specified options will overrid
 
 SILLY_AUTH = {
     # Quick settings
-    "AUTO_SET": 'TRY',  # 'CLASSIC', 'SPA', 'TRY', 'SILLY' or 'TEST'
+    "AUTO_SET": 'CLASSIC',  # 'CLASSIC', 'SPA', 'TRY', 'SILLY' or 'TEST'
     "DSA_PREFIX": 'auth/',  # only the CLASSIC_INDEX view has a blank prefix, it's the entry point in a classic site.
 
     # Secondary settings

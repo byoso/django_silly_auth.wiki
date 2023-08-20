@@ -77,7 +77,7 @@ run
 
 ## 05 Include some buttons in your templates
 
-**my_index.html**
+**my_base.html**
 ```html
 
 {% if user.is_authenticated %}

@@ -42,6 +42,11 @@ if EMAIL_IS_CONFIGURED:
 else:
     EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
+SILLY_AUTH: {
+    "CLASSIC_INDEX": "my_index.html", <- include the login/signup/logout buttons in your index
+    "SITE_NAME": "My Super Site",
+}
+
 ```
 
 [Read about SILLY_AUTH settings here](https://github.com/byoso/django_silly_auth/wiki/SILLY_AUTH-settings-explained)

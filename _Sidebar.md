@@ -4,7 +4,7 @@
 
 ## [Installation (generalities)](https://github.com/byoso/django_silly_auth/wiki/Installation)
 
-## [Installation 'classic'](https://github.com/byoso/django_silly_auth/wiki/Installation-'classic')
+## [Installation example 'classic'](https://github.com/byoso/django_silly_auth/wiki/Installation-'classic')
 
 ## [SILLY_AUTH settings explained](https://github.com/byoso/django_silly_auth/wiki/SILLY_AUTH-settings-explained)
 

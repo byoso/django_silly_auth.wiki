@@ -43,7 +43,7 @@ else:
     EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 SILLY_AUTH: {
-    "CLASSIC_INDEX": "my_index.html", <- include the login/signup/logout buttons in your index
+    "CLASSIC_INDEX": "my_index.html",  # <- include the login/signup/logout buttons in your index
     "SITE_NAME": "My Super Site",
 }
 

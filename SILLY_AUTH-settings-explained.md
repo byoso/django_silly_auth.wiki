@@ -89,6 +89,8 @@ SILLY_AUTH = {
         # templates settings
     "TEMPLATES_TITLE": "D.S. AUTH",  # title if you use the provided templates
     "BASE_TEMPLATE": "silly_auth/_base.html",  # if you use the provided templates
+        # routes names
+    "CLASSIC_INDEX_NAME": 'classic_index',  # name of the classic_index route
         # templates paths
     "CLASSIC_INDEX": "silly_auth/classic/index.html",
     "CLASSIC_ACCOUNT": "silly_auth/classic/account.html",

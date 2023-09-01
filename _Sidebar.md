@@ -12,7 +12,7 @@
 
 ## [API Endpoints](https://github.com/byoso/django_silly_auth/wiki/API-endpoints)
 
-## [Handle the error messages within the SPA](https://github.com/byoso/django_silly_auth/wiki/Handle-the-error-messages-within-the-SPA)
+## [Handle the error messages with a SPA](https://github.com/byoso/django_silly_auth/wiki/Handle-the-error-messages-within-the-SPA)
 
 ## [Django Classic specificities](https://github.com/byoso/django_silly_auth/wiki/Django-Classic-specificities)
 

@@ -63,5 +63,5 @@ And so on.
 
 The 'SILLY' choice is some sort of a development feature, but it doesn't seem to be a good idea to use it in production.
 
-If you choose to use AUTO_SET = 'SILLY' instead of AUTO_SET = 'SPA', it will disable the `login_with_jwt` endpoint, and replace it by some classic views instead. It means that django must be configured to serve classic views properly.
+If you choose to use AUTO_SET = 'SILLY' instead of AUTO_SET = 'API', it will disable the `login_with_jwt` endpoint, and replace it by some classic views instead. It means that django must be configured to serve classic views properly.
 

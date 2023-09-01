@@ -1,7 +1,7 @@
 
 # Endpoints
 
-This endpoints come with the settings `"AUTO_SET": "SPA"`, or `"USE_DRF": True`.
+This endpoints come with the settings `"AUTO_SET": "API"`, or `"USE_DRF": True`.
 
 ## Prefix
 

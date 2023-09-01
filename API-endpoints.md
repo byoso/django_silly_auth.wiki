@@ -11,7 +11,7 @@ Only the Django 'classic' endpoint for "index" has no prefix.
 
 ## API endpoints
 
-This endpoints are available if `SILLY_AUTH['AUTO_SET'] = 'SPA' (or 'SILLY')` or `SILLY_AUTH['USE_DRF'] = True.`
+This endpoints are available if `SILLY_AUTH['AUTO_SET'] = 'API' (or 'SILLY')` or `SILLY_AUTH['USE_DRF'] = True.`
 
 |Endpoint | method | form-data | Permission | Effects |
 |---|---|---|---|---|
@@ -35,7 +35,7 @@ This endpoints are available if `SILLY_AUTH['AUTO_SET'] = 'SPA' (or 'SILLY')` or
 
 
 - 'users/' (POST) here can be disabled with `SILLY_AUTH['ALLOW_CREATE_USER_ENDPOINT'] = False`, so you can replace it with a more specific one related to your application.
-- login_with_jwt: this endopints will log in the user without password, this endpoint is used for passwords resets and accounts confirmations. It returns both a message and an valid auth token. By default, it is set to work with a SPA, this is why it is a POST method. This endpoint is disabled if `SILLY_AUTH['CONFIRMATION_METHOD'] = 'GET'`. Note that this endpoint requires to set `SILLY_AUTH['SPA_EMAIL_LOGIN_LINK'] = <http://your SPA page that handles the token>`, and then your SPA will have to call the endpoint with POST.
+- login_with_jwt: this endopints will log in the user without password, this endpoint is used for passwords resets and accounts confirmations. It returns both a message and an valid auth token. By default, it is set to work with a SPA, this is why it is a POST method. This endpoint is disabled if `SILLY_AUTH['CONFIRMATION_METHOD'] = 'GET'`. Note that this endpoint requires to set `SILLY_AUTH['API_EMAIL_LOGIN_LINK'] = <http://your SPA page that handles the token>`, and then your SPA will have to call the endpoint with POST.
 
 ## `credential`
 `credential` is a field that expects an email OR a username, both can match as well.

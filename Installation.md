@@ -9,6 +9,10 @@ pip install django-silly-auth
 
 Note that you need to have a custom user model created somewhere. The mixin is before the AbstractUser if you use one.
 
+You should include a good admin.py to handle your user model, take a good base from django itself (take only the UserAdmin class):
+
+[original django admin.py](https://github.com/django/django/blob/main/django/contrib/auth/admin.py)
+
 **users/models.py** (or wherever is your custom user model)
 ```python
 from django_silly_auth.mixins import SillyAuthUserMixin

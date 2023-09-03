@@ -5,9 +5,16 @@
 pip install django-silly-auth
 ```
 
-## 02 Add the mixin to your user model
+## 02 Add the mixin to your user model or get the '_users' app.
 
-Note that you need to have a custom user model created somewhere. The mixin is before the AbstractUser if you use one.
+### get the app '_users' from django_silly_auth (best choice)
+
+`./manage.py get_app_users`
+You have now a new app called _users completely ready, modify the model.User to your taste.
+
+### The mixin
+
+You need to have a custom user model created somewhere. The mixin is before the AbstractUser if you use one.
 
 You should include a good admin.py to handle your user model, take a good base from django itself (copy/paste only the UserAdmin class and its related imports in your own admin.py):
 
@@ -22,7 +29,7 @@ class User(SillyAuthUserMixin, AbstractUser):
     pass
 
 ```
-
+You will have to twick the forms quite the same way...
 
 ## 03 Settings and urls
 

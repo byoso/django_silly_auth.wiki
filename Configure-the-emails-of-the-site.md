@@ -14,11 +14,11 @@ if EMAIL_IS_CONFIGURED:
 else:
     EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 # for testing email easily and free: https://mailtrap.io/
-EMAIL_HOST = "mail03.lwspanel.com"
+EMAIL_HOST = "mail.mail-host.com"
 EMAIL_HOST_USER = "no-reply@xxxxxx.fr"
 EMAIL_HOST_PASSWORD = "xxxxxx"
-EMAIL_PORT = 587
+EMAIL_PORT = 465
 # TLS/SSL is better on if available, otherwise keep it off
-EMAIL_USE_TLS = False
+EMAIL_USE_SSL = True
 
 ```

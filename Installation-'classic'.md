@@ -32,6 +32,7 @@ INSTALLED_APPS = [
 
 # ...
 AUTH_USER_MODEL = '<wherever is your model>.User'
+LOGIN_URL = '/auth/classic_login/'
 
 
 ## Site's email backend config

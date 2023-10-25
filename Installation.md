@@ -52,6 +52,7 @@ USE_I18N = True
 
 # and add this
 AUTH_USER_MODEL = '<wherever is your model>.User'
+LOGIN_URL = '/auth/classic_login/'  # or wherever is your login page
 
 
 # If used with Django Rest Framework you need this:
